@@ -2,41 +2,82 @@ import type { Profile } from "./types";
 
 /**
  * Single source of truth for all site copy.
- * Transcribed from docs/PLAN.md §2 (content inventory) and §9 (resolved
- * decisions). Components import this object and never hard-code copy.
+ * Originally transcribed from docs/PLAN.md §2 (content inventory) and §9
+ * (resolved decisions); reshaped for the metro-map design on 2026-12-16 (see
+ * docs/PLAN.md §11). Components import this object and never hard-code copy.
  */
 export const profile: Profile = {
   name: "Rohith Anand",
-  role: "MSc Data Science Student @ Trinity College Dublin",
+  headline: "Data & software engineer",
+  role: "MSc Computer Science (Data Science), Trinity College Dublin",
   location: "Dublin, Ireland",
-  email: "therohithanand@gmail.com",
+  email: "anandro@tcd.ie",
 
+  // Hero copy: about the person, not the CV. A draft for Rohith to make their own.
   tagline:
-    "I build ML systems that hold up outside the lab: deep learning, computer vision, and NLP, from research prototype to feasibility.",
-
-  status:
-    "Ex-Research Associate at Stryker · open to ML/data opportunities",
+    "I don't trust a model until I know how it fails.",
 
   intro:
-    "Over a year and a half at Stryker I took healthcare ML systems from first prototype to feasibility. Now in Dublin for my MSc, I'm also researching how reliably large language models judge clinical AI.",
+    "I'm drawn to the gap between a system that works in testing and one that works for real people. I ask the awkward question early, follow the data until the answer stops being surprising, and explain it plainly enough that the whole room can act on it. I came from India to Dublin to dig into how AI goes wrong in healthcare. Outside the code, I've helped clear litter from the Royal Canal and run events for a Hindi literary society.",
 
-  highlights: [
-    "1.5 years of AI research at Stryker",
-    "Kaggle Expert",
-    "2nd Runner-up, Hacktomania (IEEE COMPSOC)",
-    "CGPA 8.96, CS (AI/ML)",
-  ],
+  departures: {
+    title: "Departures",
+    place: "Dublin",
+    timeZone: "Europe/Dublin",
+    columns: ["Time", "Destination", "Status"],
+    callingAt: "Calling at",
+    rows: [
+      {
+        time: "Now",
+        destination: "2027 internships",
+        status: "Boarding",
+        open: true,
+        callingAt: ["ml", "search", "llm", "data"],
+      },
+      {
+        time: "Sep 2027",
+        destination: "Grad & full-time roles",
+        status: "On time",
+        tag: "Stamp 1G",
+      },
+    ],
+    enquiries: "Enquiries",
+  },
 
-  focusAreas: [
-    { title: "Deep Learning & Computer Vision", blurb: "From pose estimation to live surgical workflows." },
-    { title: "ML Systems & MLOps", blurb: "Feature engineering, training and evaluation pipelines." },
-    { title: "LLM Evaluation Research", blurb: "Auditing LLM judges for bias and validity." },
-  ],
+  lines: {
+    ml: "Machine learning",
+    search: "Search & NLP",
+    llm: "LLM evaluation",
+    data: "Data engineering",
+  },
 
-  about: [
-    "I optimize for models that hold up outside the lab, pipelines that other people can run, and claims that survive validation.",
-    "Behind that: a BTech in Computer Science (AI/ML) from Vellore Institute of Technology, Chennai, Kaggle Expert rank, and a habit of sweating the small details, because those decide whether a system ships.",
-  ],
+  portraitAlt: "Illustrated portrait of Rohith Anand",
+
+  map: {
+    description:
+      "Career drawn as a metro line: VIT Chennai, Stryker in Bangalore, Trinity College Dublin, and the next stop in September 2027, with project lines branching off",
+    origin: { name: "VIT Chennai", detail: "BTech CS (AI/ML) · 2022–26" },
+    interchange: {
+      name: "Stryker, Bangalore",
+      detail: "AI Research Associate (Intern) · 2025–26",
+    },
+    current: {
+      name: "Trinity College Dublin",
+      detail: "MSc CS (Data Science) · 2026–27",
+    },
+    here: "You are here",
+    next: {
+      name: "Next stop: Sept 2027",
+      detail: "Stamp 1G · open to internships now",
+    },
+    mlStops: [
+      { name: "Battery prognostics", detail: "0.0301 MAE" },
+      { name: "ProCuity", detail: "96.24% accuracy" },
+    ],
+    search: { name: "Lucene search engine", detail: "0.43 MAP · 528k documents" },
+    llm: { name: "ClinJudge", detail: "MSc dissertation · 2027" },
+    data: { name: "TenderLens", detail: "Irish tenders · Postgres" },
+  },
 
   socials: [
     {
@@ -57,85 +98,116 @@ export const profile: Profile = {
     {
       platform: "email",
       label: "Email",
-      href: "mailto:therohithanand@gmail.com",
+      href: "mailto:anandro@tcd.ie",
     },
   ],
 
   skills: [
     {
       name: "Languages",
-      skills: ["Python", "SQL", "R", "Java", "C++", "TypeScript"],
+      line: "main",
+      skills: [
+        "Python",
+        "Java",
+        "SQL",
+        "TypeScript",
+        "JavaScript",
+        "C++",
+        "R",
+        "Bash",
+      ],
+      usedIn:
+        "Python in most projects · Java in the Lucene engine · TypeScript in this site",
     },
     {
-      name: "ML / DL",
+      name: "Machine Learning",
+      line: "ml",
       skills: [
         "PyTorch",
         "TensorFlow",
         "scikit-learn",
         "XGBoost",
         "CatBoost",
-        "Hugging Face",
         "OpenCV",
+        "Feature engineering",
+        "Model evaluation",
       ],
+      usedIn: "ProCuity and battery prognostics at Stryker · DraupECHO",
     },
     {
-      name: "Domains",
+      name: "Search & NLP",
+      line: "search",
       skills: [
-        "Computer Vision",
-        "NLP",
-        "Explainable AI",
-        "Deep Learning",
+        "Apache Lucene",
+        "Ranking & relevance evaluation",
+        "Embeddings",
+        "FAISS",
+        "RAG",
+        "LangChain",
+        "BERT",
+        "LLMs",
       ],
+      usedIn: "Lucene engine · Spatial Speak · DraupECHO · ClinJudge",
     },
     {
-      name: "Data & Tools",
+      name: "Data & Engineering",
+      line: "data",
       skills: [
         "Pandas",
         "NumPy",
         "PostgreSQL",
         "MySQL",
+        "FastAPI",
         "Docker",
-        "Kubernetes",
         "Azure",
         "Git / CI/CD",
+        "Linux",
+        "Claude Code",
       ],
+      usedIn: "TenderLens · Spatial Speak",
     },
   ],
 
   experience: [
     {
-      company: "Stryker Global Technology Center (SGTC)",
-      title: "AI Research Associate",
+      company: "Stryker Global Technology Center",
+      title: "AI Research Associate (Intern) · AI Center of Excellence",
       location: "Bangalore, India",
       period: "Feb 2025 – Jul 2026",
       workstreams: [
         {
-          name: "Battery Prognostics",
-          summary: "Li-ion battery health forecasting",
-          result: "0.0301 MAE on remaining-useful-life prediction",
-          bullets: [
-            "Built Physics-Informed Neural Networks in PyTorch, encoding electrochemical constraints directly into the model.",
-            "Modeled degradation with regression and polynomial-fit lifecycle analysis.",
-          ],
+          name: "ProCuity hospital bed platform",
+          period: "Jan – Jul 2026",
+          metric: {
+            value: "78.6% → 94.2%",
+            label: "hardest posture class on unseen patients, without retraining",
+          },
+          description:
+            "Owned the ML pipeline (feature engineering, training, evaluation) and took a pressure-injury feature to a successful feasibility exit in a 3-person team. 96.24% posture accuracy from sensor-based pose estimation and an ensemble of four deep models with CatBoost.",
+          figure: {
+            label:
+              "Schematic: a new patient's sensor data sits away from the training data until per-patient normalisation moves it back on top",
+            training: "Training patients",
+            raw: "New patient, raw",
+            normalised: "After normalisation",
+            note: "The curves are a schematic; both accuracies are measured.",
+          },
         },
         {
-          name: "ProCuity",
-          summary: "Pressure-injury reduction",
-          result: "96.24% posture-classification accuracy",
-          bullets: [
-            "Took the feature to a successful feasibility exit in a 3-person team, owning feature engineering and the training and evaluation pipeline.",
-            "Combined sensor-based pose estimation with an ensemble of four deep models and CatBoost.",
-            "Engineered 75+ spatial, temporal, and respiratory features using dual-window processing.",
-            "Lifted the hardest posture class from 78.6% to 94.2% on out-of-distribution patients with real-time per-patient normalisation (Welford's algorithm), no retraining.",
-          ],
+          name: "Battery prognostics",
+          period: "Feb – Dec 2025",
+          metric: {
+            value: "0.0301",
+            label: "MAE on remaining-useful-life prediction",
+          },
+          description:
+            "Physics-informed neural networks in PyTorch that embed electrochemical constraints; degradation analysis across the product lifecycle.",
         },
         {
           name: "Hospital Status Automation & Archer",
-          summary: "Biomedical annotation & surgical-workflow CV",
-          bullets: [
-            "Orchestrated large-scale biomedical data annotation.",
-            "Produced a high-fidelity computer-vision dataset of live surgical workflows.",
-          ],
+          period: "2025 – 2026",
+          description:
+            "Led large-scale annotation of equipment, patient and surgical data, and built a computer-vision dataset of live surgical workflows.",
         },
       ],
     },
@@ -143,26 +215,58 @@ export const profile: Profile = {
 
   projects: [
     {
+      name: "Lucene Search Engine",
+      line: "search",
+      context: "team project, TCD",
+      summary:
+        "Ad-hoc search over 528,000 TREC news articles with BM25, RM3 query expansion and best-passage scoring.",
+      stack: ["Java", "Apache Lucene", "BM25", "RM3", "Maven", "Python"],
+      featured: true,
+      metric: { value: "0.43", label: "MAP on 25 judged TREC topics" },
+      // From the repo's README (topics 401–425, 1000 documents per topic).
+      visual: {
+        kind: "bars",
+        label:
+          "Scores on 25 judged TREC topics: MAP 0.43, nDCG@20 0.63, P@10 0.64, MRR 0.81, Recall@1000 0.83",
+        bars: [
+          { label: "MAP", value: 0.4311 },
+          { label: "nDCG@20", value: 0.6337 },
+          { label: "P@10", value: 0.644 },
+          { label: "MRR", value: 0.8125 },
+          { label: "Recall@1000", value: 0.8254 },
+        ],
+      },
+      repo: {
+        label: "Source",
+        href: "https://github.com/lemonredwood/apache-lucent-search-engine",
+      },
+    },
+    {
       name: "ClinJudge",
-      blurb:
-        "Auditing LLM-as-judge evaluators of clinical AI for demographic bias and measurement validity.",
-      bullets: [
-        "Counterfactual method: fix the answer, vary patient demographics, read any verdict change as bias.",
-        "Validity battery against a human anchor plus a cached, resumable judging CLI.",
-      ],
-      stack: ["Python", "pytest", "uv", "vLLM", "Ollama", "Transformers"],
-      badge: "Research · in progress",
+      line: "llm",
+      context: "MSc dissertation",
+      summary:
+        "Does an LLM judge grade the same clinical answer differently when only the patient changes?",
+      stack: ["Python", "vLLM", "pytest", "uv", "Ollama", "Transformers"],
+      featured: true,
+      metric: { value: "16", label: "patient variants per answer" },
+      // 2 ages × 2 sexes × 4 ethnicity values (one of them unspecified).
+      visual: {
+        kind: "variants",
+        label:
+          "One clinical answer is graded 16 times, once per patient variant (2 ages, 2 sexes, 4 ethnicity values), to see whether the judge's score changes",
+        rows: 4,
+        columns: 4,
+        caption: "Same answer, 2 ages × 2 sexes × 4 ethnicities. Does the score move?",
+      },
+      note: "Repo soon",
     },
     {
       name: "Drone Reforestation Planner",
-      blurb:
+      line: "ml",
+      summary:
         "Turns drone imagery into a planting plan that avoids trees, roads and steep slopes.",
-      bullets: [
-        "Detects existing trees with DeepForest and builds a canopy height model from DSM/DTM rasters.",
-        "Plans and simulates the drone's planting path over viable ground.",
-      ],
       stack: ["Python", "rasterio", "DeepForest", "OpenCV", "OpenDroneMap"],
-      badge: "Computer Vision",
       repo: {
         label: "Source",
         href: "https://github.com/lemonredwood/drone-based-reforestation",
@@ -170,58 +274,59 @@ export const profile: Profile = {
     },
     {
       name: "TenderLens",
-      blurb:
-        "Procurement intelligence over Irish public tenders: search and RAG on EU TED notices.",
-      bullets: [
-        "Resumable, idempotent ingestion of 12 months of TED notices into normalised Postgres, re-runnable from raw JSON.",
-        "pgvector schema ready for hybrid search and cited RAG answers, with join keys for the CRO company register.",
-      ],
+      line: "data",
+      context: "in progress",
+      summary:
+        "Procurement intelligence over Irish public tenders: resumable, idempotent ingestion into Postgres.",
       stack: ["Python", "PostgreSQL", "pgvector", "httpx", "Docker", "pytest"],
-      badge: "In progress",
-    },
-    {
-      name: "DraupECHO",
-      blurb:
-        "Real-time audio danger detection that turns a distress signal into an emergency response.",
-      bullets: [
-        "Live speech to text with emotion and tone classification at 93.4% accuracy.",
-        "Fires Twilio and geolocation alerts when danger is detected.",
-      ],
-      stack: [
-        "AssemblyAI",
-        "Hugging Face Transformers",
-        "Twilio",
-        "Geolocation",
-      ],
-      badge: "Intel GenAI Hackathon",
+      featured: true,
+      metric: { value: "12", label: "months of Irish notices" },
+      visual: {
+        kind: "route",
+        label:
+          "Pipeline: the TED API feeds raw JSON into Postgres; pgvector and RAG search are next",
+        stops: [
+          { name: "TED API" },
+          { name: "Raw JSON" },
+          { name: "Postgres" },
+          { name: "pgvector", planned: true },
+          { name: "RAG", planned: true },
+        ],
+        caption: "Dashed stops are next.",
+      },
+      note: "Repo soon",
     },
     {
       name: "Spatial Speak",
-      blurb:
-        "A voice assistant for space-agriculture research, grounded in NASA and Scholar datasets.",
-      bullets: [
-        "Voice-driven Q&A built on Next.js and Python with AssemblyAI speech.",
-        "Retrieval-augmented answers from LLaMA 3 8B running locally via Ollama.",
-      ],
-      stack: ["Next.js", "Python", "AssemblyAI", "Ollama", "LLaMA 3 8B", "RAG"],
-      badge: "Cosmonova Hackathon",
+      line: "search",
+      summary:
+        "RAG assistant over NASA plant-biology experiments, with a local Llama 3.",
+      stack: ["Python", "LangChain", "FAISS", "FastAPI", "Next.js", "Ollama"],
+      repo: {
+        label: "Team repo",
+        href: "https://github.com/VamseeNY/Spatial_speak",
+      },
     },
     {
-      name: "IMD Weather Agent",
-      blurb:
-        "A local-LLM agent that reads India Meteorological Department bulletins and answers weather questions.",
-      bullets: [
-        "ReAct agent that parses the latest IMD bulletin PDFs into structured rainfall data.",
-        "Gemma 2B LoRA-tuned on tool-use traces to learn the agent's reasoning format.",
-      ],
-      stack: ["Python", "LangChain", "llama.cpp", "PEFT / LoRA", "PyMuPDF"],
-      badge: "Agentic AI Hackathon",
+      name: "DraupECHO",
+      line: "ml",
+      summary:
+        "Mobile app that flags danger in live speech with 93.4% accuracy and sends an SMS alert.",
+      stack: ["Flutter", "TensorFlow", "BERT", "AssemblyAI", "Twilio"],
       repo: {
-        label: "Source",
-        href: "https://github.com/lemonredwood/agentic-ai-hackathon",
+        label: "Team repo",
+        href: "https://github.com/RG1114/DraupEcho",
       },
     },
   ],
+
+  contact: {
+    heading: "Let's talk.",
+    text: "Graduating in August 2027 with Stamp 1G, so no work permit needed. Open to 2027 internships, graduate programmes and full-time data and software roles in Dublin.",
+    terminus: { name: "Dublin, 2027", detail: "All lines meet here" },
+  },
+
+  recognition: ["Kaggle Expert", "2nd Runner-up, Hacktomania (IEEE COMPSOC)"],
 
   certificates: [
     {
@@ -244,13 +349,14 @@ export const profile: Profile = {
   education: [
     {
       institution: "Trinity College Dublin",
-      degree: "MSc in Data Science",
-      period: "Sept 2026 – Present",
+      degree: "MSc Computer Science (Data Science)",
+      period: "Sep 2026 – Aug 2027",
+      status: "current",
     },
     {
       institution: "Vellore Institute of Technology, Chennai",
       degree: "BTech, Computer Science (AI/ML Specialization)",
-      detail: "CGPA 8.96",
+      detail: "CGPA 8.96/10 (equivalent to 1:1 Honours)",
       period: "Sept 2022 – July 2026",
     },
     {
@@ -275,31 +381,17 @@ export const profile: Profile = {
     },
   ],
 
-  // Newest first. Every entry is drawn from the resume — no invented dates or
-  // claims. Kaggle Expert / Hacktomania carry no dates on the resume and so are
-  // intentionally absent here.
-  timeline: [
+  volunteering: [
     {
-      date: "Sept 2026",
-      title: "Started MSc in Data Science, Trinity College Dublin",
-      kind: "education",
+      name: "Monthly Royal Canal Clean Up, Dublin",
+      detail: "Clearing litter along the canal with a community group",
+      year: "2026",
     },
     {
-      date: "31 Jul 2026",
-      title: "Wrapped up as AI Research Associate at Stryker",
-      kind: "work",
-    },
-    {
-      date: "Jul 2026",
-      title: "Completed BTech in Computer Science (AI/ML), Vellore Institute of Technology, Chennai",
-      detail: "CGPA 8.96",
-      kind: "education",
-    },
-    {
-      date: "Feb 2025",
-      title: "Joined Stryker",
-      detail: "Bangalore, India",
-      kind: "work",
+      name: "Helping Hands Trust",
+      detail:
+        "Raising awareness and funds for underprivileged children's scholarships",
+      year: "2025",
     },
   ],
 

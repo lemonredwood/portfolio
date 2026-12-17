@@ -1,11 +1,10 @@
 import Nav from "@/components/nav";
 import Hero from "@/components/hero";
-import About from "@/components/about";
-import Skills from "@/components/skills";
+import Work from "@/components/work";
 import Experience from "@/components/experience";
-import Projects from "@/components/projects";
-import Journey from "@/components/journey";
+import Skills from "@/components/skills";
 import Contact from "@/components/contact";
+import Footer from "@/components/footer";
 import JsonLd from "@/components/json-ld";
 
 export default function Home() {
@@ -13,15 +12,14 @@ export default function Home() {
     <>
       <JsonLd />
       <Nav />
-      <main id="main" tabIndex={-1} className="scroll-mt-14">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <About />
+        <Work />
         <Experience />
-        <Projects />
         <Skills />
-        <Journey />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

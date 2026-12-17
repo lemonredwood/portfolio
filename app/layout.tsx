@@ -1,27 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/content/profile";
 import { siteUrl } from "./site-url";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const title = "Rohith Anand · ML Engineer";
+const title = `${profile.name} · ${profile.headline}`;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
     default: title,
-    template: "%s · Rohith Anand",
+    template: `%s · ${profile.name}`,
   },
   description: profile.tagline,
   alternates: {
@@ -42,6 +37,14 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Applies a saved Paper/Night choice before first paint, so a returning Paper
+ * visitor never sees a flash of Night (docs: "How to prevent flash before
+ * hydration" → Themes). `suppressHydrationWarning` on <html> lets React accept
+ * the attribute this script may change.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="paper"||t==="night")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -50,9 +53,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-theme="night"
+      className={figtree.variable}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>

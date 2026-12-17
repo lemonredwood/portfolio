@@ -1,14 +1,18 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
 import { useInView } from "./hooks/use-in-view";
 
 type RevealProps = {
   children: ReactNode;
   /** Extra classes for the wrapper (layout, spacing, etc.). */
   className?: string;
+  /** Inline styles for the wrapper, e.g. a line colour. */
+  style?: CSSProperties;
   /** Stagger the reveal by this many milliseconds. */
   delayMs?: number;
+  /** Render a list item instead of a div. */
+  as?: "div" | "li";
 };
 
 /**
@@ -24,9 +28,11 @@ type RevealProps = {
 export default function Reveal({
   children,
   className = "",
+  style,
   delayMs = 0,
+  as = "div",
 }: RevealProps) {
-  const { ref, phase } = useInView<HTMLDivElement>();
+  const { ref, phase } = useInView<HTMLElement>();
 
   const motion =
     phase === "pending"
@@ -35,16 +41,22 @@ export default function Reveal({
         ? "translate-y-0 opacity-100 transition duration-500 ease-out"
         : "";
 
-  return (
-    <div
-      ref={ref}
-      className={`${className} ${motion}`.trim()}
-      style={
-        delayMs && phase === "revealed"
-          ? { transitionDelay: `${delayMs}ms` }
-          : undefined
-      }
-    >
+  const props = {
+    className: `${className} ${motion}`.trim(),
+    // Lets CSS start inner animations (e.g. project charts) on reveal.
+    "data-phase": phase,
+    style:
+      delayMs && phase === "revealed"
+        ? { ...style, transitionDelay: `${delayMs}ms` }
+        : style,
+  };
+
+  return as === "li" ? (
+    <li ref={ref as RefObject<HTMLLIElement | null>} {...props}>
+      {children}
+    </li>
+  ) : (
+    <div ref={ref as RefObject<HTMLDivElement | null>} {...props}>
       {children}
     </div>
   );

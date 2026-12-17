@@ -4,47 +4,42 @@ import { siteUrl } from "@/app/site-url";
 /**
  * `Person` structured data (schema.org / JSON-LD), built entirely from the
  * content model. Rendered as a `<script type="application/ld+json">` so search
- * engines can attach the name, role, contact, social profiles and education to
- * a single entity.
+ * engines can attach the name, headline, contact, social profiles and education
+ * to a single entity.
  */
 export default function JsonLd() {
-  // Job title + employer come from the structured experience model (first
-  // entry = current role), not from parsing the display string in
-  // `profile.role`.
-  const currentRole = profile.experience[0];
-
-  // `sameAs` = the four public web profiles (everything but the mailto: link).
+  // `sameAs` = the public web profiles (everything but the mailto: link).
   const sameAs = profile.socials
     .filter((social) => social.href.startsWith("http"))
     .map((social) => social.href);
 
-  // Alma maters = every education entry with a completed degree program
-  // (schooling entries without a degree aren't useful as `alumniOf` nodes, and
-  // not-yet-started programs marked `status: "incoming"` are excluded because
-  // the person isn't an alumnus of them yet).
+  // Alma maters = finished degree programmes only: schooling without a degree
+  // isn't useful here, and current or incoming students aren't alumni yet.
   const almaMaters = profile.education.filter(
-    (entry) => entry.degree && entry.status !== "incoming",
+    (entry) => entry.degree && !entry.status,
   );
+  // Where the person studies now.
+  const affiliations = profile.education.filter(
+    (entry) => entry.status === "current",
+  );
+  const university = (name: string) => ({
+    "@type": "CollegeOrUniversity",
+    name,
+  });
 
   const personLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
     url: siteUrl.href,
-    jobTitle: currentRole.title,
-    worksFor: {
-      "@type": "Organization",
-      name: currentRole.company,
-    },
+    jobTitle: profile.headline,
     email: `mailto:${profile.email}`,
     sameAs,
+    ...(affiliations.length > 0
+      ? { affiliation: affiliations.map((entry) => university(entry.institution)) }
+      : {}),
     ...(almaMaters.length > 0
-      ? {
-          alumniOf: almaMaters.map((entry) => ({
-            "@type": "CollegeOrUniversity",
-            name: entry.institution,
-          })),
-        }
+      ? { alumniOf: almaMaters.map((entry) => university(entry.institution)) }
       : {}),
   };
 

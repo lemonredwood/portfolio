@@ -18,6 +18,9 @@ A personal portfolio site for Rohith Anand.
 | Sections | Hero · About + Skills · Experience · Projects · Contact |
 | Repo root | `~/Projects/portfolio/` (this folder becomes the Next.js app + git repo) |
 
+> **2026-12-16:** the aesthetic, sections and type above were replaced by the
+> night-metro redesign. See §11.
+
 This `docs/` folder is intentionally the only content here — `create-next-app`
 whitelists `docs/` in an otherwise-empty directory, so Phase 0 scaffolds in place.
 
@@ -28,10 +31,13 @@ whitelists `docs/` in an otherwise-empty directory, so Phase 0 scaffolds in plac
 ### Identity
 - **Rohith Anand** — AI Research Associate @ Stryker Global Technology Center (SGTC), Bangalore
 - BTech CS, spec. AI/ML @ VIT Chennai, CGPA 8.96, Sept 2022 – July 2026
-- Email `therohithanand@gmail.com` · GitHub `lemonredwood` · LinkedIn `linkedin.com/in/lemonredwood`
+- Email `anandro@tcd.ie` · GitHub `lemonredwood` · LinkedIn `linkedin.com/in/lemonredwood`
 - LeetCode `leetcode.com/u/lemonredwood` · Kaggle slug assumed `lemonredwood` (verify at QA)
 - **Hero tagline (final):** *"I build ML systems that ship — deep learning, computer vision, and NLP, from research to production."* — general ML framing, do **not** pitch healthcare-only.
-- ⚠️ **Privacy rule: the phone number on the resume must NOT appear anywhere on the site.**
+- **Phone number (updated 2026-12-16):** fine to show on the site and in the downloadable
+  resume PDF. This replaces the original no-phone rule; the phone checks in §6, §7 and §9 Q7
+  are retired.
+- **Contact email (2026-12-16):** use the TCD address `anandro@tcd.ie` everywhere.
 
 ### Experience — Stryker SGTC, AI Research Associate (Feb 2025 – Present)
 Three workstreams, rendered as sub-cards under one role:
@@ -78,6 +84,8 @@ programming), Ops Lead Hindi Literary Association, AR/VR Club, Linux Club.
 
 ## 3. Design direction — "dark techy"
 
+> **Superseded 2026-12-16** by §11 (night metro). Kept for the record.
+
 - **Palette:** bg `#0A0E14`, raised surface `#10151F`, border `#1F2733`,
   text `#E6EDF3`, muted `#8B949E`, accent **electric cyan `#22D3EE`** with glow
   (`box-shadow` halos on hover/focus). Dark-only in v1 — commit to the aesthetic.
@@ -96,6 +104,8 @@ programming), Ops Lead Hindi Literary Association, AR/VR Club, Linux Club.
 ---
 
 ## 4. Technical architecture
+
+> The component list below is from v1. §11 has the current one.
 
 ```
 portfolio/                     ← repo root, Next.js app root
@@ -169,7 +179,7 @@ responsive 360–1440px · reduced-motion honored · report back file list + not
 | # | Phase | Owner | Deliverable |
 |---|---|---|---|
 | 0 | Scaffold & theme | Opus W0 | create-next-app (TS/Tailwind/App Router) in repo root; Geist fonts; §3 tokens in `globals.css`; dark `<html>`; nav + empty section shells. **AC:** clean build, dark page renders. |
-| 1 | Content model | Opus W1 | `content/types.ts` + `profile.ts` fully populated from §2 verbatim. **AC:** typecheck passes, zero placeholders, phone number absent. |
+| 1 | Content model | Opus W1 | `content/types.ts` + `profile.ts` fully populated from §2 verbatim. **AC:** typecheck passes, zero placeholders. *(The original "phone number absent" check was retired 2026-12-16.)* |
 | 2a | Hero/About/Skills | Opus W2a ∥ | Terminal hero with typing tagline, About, Skills grid. Files disjoint from W2b. |
 | 2b | Exp/Projects/Contact | Opus W2b ∥ | Experience timeline (3 Stryker sub-cards), Projects grid (The Grind first, LIVE badge), Contact + footer. **AC (both):** real content renders, anchors work, responsive. |
 | 3 | Polish & SEO | Opus W3 | Scroll-reveal, hover glows, grid bg, focus states; metadata + OG image + sitemap + robots + JSON-LD; `public/resume.pdf` + download button. **AC:** Lighthouse ≥95 all four categories (mobile). |
@@ -188,8 +198,7 @@ Estimated: one focused session for Phases 0–3, then QA + ship.
 - [ ] Keyboard-only pass: nav, anchors, all links reachable, focus visible
 - [ ] `prefers-reduced-motion`: no typing animation, no reveals, content intact
 - [ ] Every external link resolves (The Grind live, repos, LinkedIn, Kaggle, LeetCode)
-- [ ] Resume PDF downloads; **contains no… actually it does contain the phone — see §9 Q7**
-- [ ] Phone number absent from HTML source (grep the digits → no hits)
+- [ ] Resume PDF downloads (a phone number in it is fine, see §2 Identity)
 - [ ] OG image renders (check via social-preview tool)
 - [ ] Favicon + tab title correct
 
@@ -226,7 +235,8 @@ Constraint from setup: **no `gh` CLI/token locally; SSH auth works.**
    Kaggle (`kaggle.com/therohithanand`, verified 200).
 6. **Domain:** ship on the Vercel URL; custom domain later.
 7. **Resume PDF:** generate a phone-free version for the download button;
-   Rohith reviews it before ship.
+   Rohith reviews it before ship. **Superseded 2026-12-16:** Rohith is fine with the
+   phone number appearing on the site and in the PDF.
 
 ---
 
@@ -236,6 +246,100 @@ Constraint from setup: **no `gh` CLI/token locally; SSH auth works.**
 - **create-next-app drift** — pin behavior by passing explicit flags
   (`--ts --tailwind --app --eslint --no-src-dir --import-alias "@/*"`).
 - **Scope discipline** — v1 is a single page + PDF. Blog, dark/light toggle,
-  i18n, CMS: all explicitly out of scope until v1 is live.
+  i18n, CMS: all explicitly out of scope until v1 is live. (v1 is live; a
+  Night/Paper toggle shipped with the §11 redesign.)
 - Plan doc ships with the repo (`docs/PLAN.md`) as living documentation;
   update it as decisions land.
+
+---
+
+## 11. Redesign: night metro (2026-12-16)
+
+Replaces the "dark techy" direction in §3. Chosen from three mockups (refined
+dark, metro map, 3D avatar hub). The metro map won, made darker because the
+first light version felt too bright.
+
+- **Idea:** the page is a metro map. The career is the white main line
+  (VIT → Stryker → Trinity), and each area of work is a coloured branch:
+  red = machine learning, amber = search & NLP, blue = LLM evaluation,
+  green = data engineering. The map, project rows and skill groups all use
+  the same line colours.
+- **Themes:** Night (default) and Paper (warm off-white, never pure white).
+  The sun/moon button in the nav switches them, and the choice is saved in
+  `localStorage` under `theme`. An inline script in `app/layout.tsx` applies
+  it before first paint, so there's no flash. Tokens are in
+  `app/globals.css`. Every text/background pair meets WCAG AA in both themes
+  (lowest is about 4.6:1).
+- **Type:** Figtree via `next/font/google`, self-hosted at build. The root
+  font size grows with the window (16–21px), so the page doesn't look small
+  on large screens.
+- **Sections:** hero with the career map → Selected work (three featured rows,
+  each with a headline number, then three smaller cards) → Experience (a rail
+  that fills as you scroll) → Skills (each group says where it was used) →
+  Contact ("Let's talk.") → footer with Education, Recognition,
+  Certifications, Volunteering and Societies.
+- **Motion:** the map draws itself on load (lines, stations, labels, then a
+  train runs to "Next stop"), metric numbers count up, the experience rail
+  fills on scroll, and hovering a line dims the others. Built with CSS, SMIL
+  and two small client components, with no animation library. Everything is
+  visible without JavaScript, with `prefers-reduced-motion` (fully drawn,
+  nothing moving, no train) and in print.
+- **Small screens:** the map keeps a readable size and scrolls sideways inside
+  its own focusable region instead of shrinking. The nav links move to a
+  second row.
+- **Content model:** all copy still lives in `content/profile.ts`. New fields:
+  `lines` (branch names), `map` (map labels), `contact`, `recognition`, and
+  per-project `line`, `metric` and `featured`, plus per-workstream `metric`.
+  Removed: `status`, `highlights`, `focusAreas`, `about` and `timeline`, since
+  the map replaces them. The old About, Journey, Projects, Section and
+  looping-GIF components were deleted (they're in git history).
+- **Hero copy** (`headline`, `role`, `tagline`, `intro`) is a worked example,
+  to be rewritten by Rohith.
+- **Structured data:** `jobTitle` follows the headline, Stryker is no longer
+  listed as a current employer (`worksFor` removed), and Trinity is the
+  current `affiliation`.
+- **Favicon and share card** are redrawn in the metro style.
+- **Visuals (added the same day):**
+  - The current station on the map holds Rohith's illustrated portrait
+    (`content/portrait.jpg`, cropped from Rohith's avatar image) under a "You are
+    here" tag, with the branches leaving from under it. It turns towards the
+    mouse, and on narrow screens the map scrolls itself to it.
+  - Each featured project has a small chart under its metric, built from real
+    numbers or the real design: Lucene's five scores from its README, ClinJudge's
+    16-variant design, and TenderLens's pipeline as a mini metro line (planned
+    stops dashed).
+  - ProCuity has a distribution-shift schematic that slides into place when
+    the experience rail reaches it. It is labelled as a schematic; both
+    accuracies are measured.
+  - The hero top has more colour: a metro line in the four line colours draws
+    itself under the name, and a station departure board (amber letters on
+    black, live Dublin time) shows availability. Its letters flip into place on
+    load. The `intro` paragraph moved below the map, so the top reads at a
+    glance.
+  - The board has visible column headings (time, destination, status) and
+    small print under each departure: 2027 internships, boarding now,
+    "calling at" the four lines (in their colours); full-time roles from Sep
+    2027, on time, with a Stamp 1G tag and note. An "Enquiries" line gives the
+    email. Everything on it lives in `profile.departures`.
+  - The portrait looks around. Once its picture loads, a WebGL copy
+    (`portrait-gl.ts`) turns the face towards a gaze point by warping the
+    picture over a hand-placed depth model (head dome, face, eyes, shoulders;
+    re-measure it if `content/portrait.jpg` changes). The gaze follows the
+    pointer over the map and returns ahead when it leaves; once, after it pops
+    in, it glances round the map by itself (phones too). Reduced motion and
+    print show the plain picture.
+- **Bottom of the page (added the same day):**
+  - The contact section shows a terminus beside the heading: the career line
+    and the four project lines run in from the left, bundle together and stop
+    at "Dublin, 2027" (`profile.contact.terminus`) as a train pulls in. It draws
+    when it scrolls into view and is drawn finished otherwise.
+  - Each footer column sits under a run of line with a station, in the order
+    of the name line (white, red, amber, blue, green), with headings to match.
+    Where the browser supports scroll-driven animation, each run draws itself
+    as it scrolls in. The colophon gains the favicon mark and a "Back to the
+    start" link.
+- **Components:** `nav`, `theme-toggle`, `hero`, `departures` (the board),
+  `metro-map`, `portrait` (+ `portrait-gl.ts`), `work`, `project-visual`,
+  `experience`, `shift-figure`, `track` (scroll rail), `skills`, `contact`,
+  `terminus`, `footer`, `count-up`, `reveal`, `json-ld`, `lines.ts` (line
+  colours), and `hooks/use-in-view.ts`.
